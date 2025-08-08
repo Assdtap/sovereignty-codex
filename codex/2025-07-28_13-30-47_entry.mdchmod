@@ -1,0 +1,27 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+# 🕰️ Generate timestamp
+DATE=$(date +%F)
+TIME=$(date +%H-%M-%S)
+FILENAME="${DATE}_${TIME}_entry.md"
+DEST=~/sovereignty-codex/codex/$FILENAME
+
+# 📜 Create entry template
+cat <<EOF > "$DEST"
+---
+title: Codex Entry - $DATE $TIME
+timestamp: $DATE $TIME
+tags: []
+---
+
+## Reflections
+
+## Tasks
+
+## Notes
+
+*Entry manually created via codex-new.sh*
+EOF
+
+# ✍️ Open in editor
+nano "$DEST"

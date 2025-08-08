@@ -1,0 +1,30 @@
+// indexer.js
+const fs   = require("fs").promises;
+const path = require("path");
+
+// Point this at your codex directory
+const CODEX_DIR = path.join(__dirname, "SIN_Core");
+
+async function walk(dir) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await walk(fullPath);
+    } else {
+      console.log("📄 Found:", fullPath);
+      // Here you’d add each file to Algolia or your index
+    }
+  }
+}
+
+async function main() {
+  console.log("Starting indexing…");
+  await walk(CODEX_DIR);
+  console.log("Indexing complete!");
+}
+
+main().catch(err => {
+  console.error("Indexer error:", err.message);
+  process.exit(1);
+});
